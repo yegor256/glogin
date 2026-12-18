@@ -11,7 +11,8 @@ GEM
   specs:
     addressable (2.10.0)
       public_suffix (>= 2.0.2, < 8.0)
-    ansi (1.6.0)
+    ansi (1.6.1)
+      logger
     ast (2.4.3)
     base58 (0.2.3)
     base64 (0.3.0)
@@ -21,7 +22,7 @@ GEM
       bigdecimal
       rexml
     diff-lcs (2.1.0)
-    drb (2.2.3)
+    drb (2.3.0)
     erb (6.0.7)
     hashdiff (1.3.0)
     json (3.2.0)
@@ -41,9 +42,10 @@ GEM
     parser (3.3.14.0)
       ast (~> 2.4.1)
       racc
-    prism (2.1.0-arm64-darwin)
-    prism (2.1.0-x64-mingw-ucrt)
-    prism (2.1.0-x86_64-linux-gnu)
+    prism (2.2.0)
+    prism (2.2.0-arm64-darwin)
+    prism (2.2.0-x64-mingw-ucrt)
+    prism (2.2.0-x86_64-linux-gnu)
     public_suffix (7.1.0)
     racc (1.8.1)
     rainbow (3.1.1)
@@ -129,4 +131,4 @@ DEPENDENCIES
   yard (~> 0.9)
 
 BUNDLED WITH
-   2.5.16
+  4.1.2
