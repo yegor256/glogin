@@ -1,8 +1,23 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:base"
+    "config:recommended",
+    ":automergeAll"
   ],
-  "automerge": true,
+  "packageRules": [
+    {
+      "constraints": {
+        "ruby": "3.3"
+      },
+      "constraintsFiltering": "strict",
+      "description": "Require SimpleCov releases to support Ruby 3.3 from the rake workflow",
+      "matchManagers": [
+        "bundler"
+      ],
+      "matchPackageNames": [
+        "simplecov"
+      ]
+    }
+  ],
   "platformAutomerge": false
 }
