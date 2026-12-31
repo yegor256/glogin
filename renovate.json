@@ -7,7 +7,7 @@
   "packageRules": [
     {
       "constraints": {
-        "ruby": "3.4.13"
+        "ruby": "4.1.0"
       },
       "constraintsFiltering": "strict",
       "description": "Require SimpleCov releases to support Ruby 3.3 from the rake workflow",
