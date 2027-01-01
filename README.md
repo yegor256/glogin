@@ -1,5 +1,10 @@
 # OAuth Login via GitHub Made Simple
 
+GLogin was created because Rack's design was not suitable for object-oriented
+projects. Instead of hiding authentication behavior in Rack middleware, it
+provides explicit `GLogin::Auth`, `GLogin::Cookie::Open`, and
+`GLogin::Cookie::Closed` objects that applications can call directly.
+
 [![DevOps By Rultor.com](https://www.rultor.com/b/yegor256/glogin)](https://www.rultor.com/p/yegor256/glogin)
 [![We recommend RubyMine](https://www.elegantobjects.org/rubymine.svg)](https://www.jetbrains.com/ruby/)
 
