@@ -154,7 +154,7 @@ module GLogin
 
     def escape(txt)
       prefix = 4
-      ['"', txt[0..prefix], '*' * (txt.length - prefix), '"'].join
+      ['"', txt[0...prefix], '*' * [txt.length - prefix, 0].max, '"'].join
     end
   end
 end

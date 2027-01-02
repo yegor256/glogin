@@ -33,7 +33,65 @@ class TestAuth < Minitest::Test
   def test_failed_authentication
     auth = GLogin::Auth.new('1234', '4433', 'https://example.org')
     stub_request(:post, 'https://github.com/login/oauth/access_token').to_return(status: 401)
-    assert_includes(assert_raises(StandardError) { auth.user('437849732894732') }.message, 'with code "43784***')
+    assert_includes(
+      assert_raises(StandardError) { auth.user('437849732894732') }.message,
+      'with code "4378***********"'
+    )
+  end
+
+  def test_escapes_various_lengths
+    auth = GLogin::Auth.new('1234', '4433', 'https://example.org')
+    cases = {
+      '' => '""',
+      'a' => '"a"',
+      'abc' => '"abc"',
+      'abcd' => '"abcd"',
+      'abcdefgh' => '"abcd****"',
+      'abcdefghij' => '"abcd******"'
+    }
+    cases.each do |input, expected|
+      assert_equal(expected, auth.__send__(:escape, input))
+    end
+  end
+
+  def test_short_code_http_error
+    auth = GLogin::Auth.new('1234', '4433', 'https://example.org')
+    stub_request(:post, 'https://github.com/login/oauth/access_token').to_return(status: 401)
+    assert_includes(assert_raises(StandardError) { auth.user('abc') }.message, 'HTTP error #401 with code "abc":')
+  end
+
+  def test_short_code_network_error
+    auth = GLogin::Auth.new('1234', '4433', 'https://example.org')
+    stub_request(:post, 'https://github.com/login/oauth/access_token')
+      .to_raise(Net::OpenTimeout.new('execution expired'))
+    assert_includes(
+      assert_raises(GLogin::ConnectionError) { auth.user('abc') }.message,
+      'token exchange with code "abc"'
+    )
+  end
+
+  def test_short_token_network_error
+    auth = GLogin::Auth.new('1234', '4433', 'https://example.org')
+    stub_request(:post, 'https://github.com/login/oauth/access_token').to_return(
+      body: { access_token: 'abc' }.to_json
+    )
+    stub_request(:get, 'https://api.github.com/user').to_raise(Errno::ECONNREFUSED.new('connection refused'))
+    assert_includes(
+      assert_raises(GLogin::ConnectionError) { auth.user('abc') }.message,
+      'user fetch with token "abc"'
+    )
+  end
+
+  def test_short_token_http_error
+    auth = GLogin::Auth.new('1234', '4433', 'https://example.org')
+    stub_request(:post, 'https://github.com/login/oauth/access_token').to_return(
+      body: { access_token: 'abc' }.to_json
+    )
+    stub_request(:get, 'https://api.github.com/user').to_return(status: 401, body: 'Unauthorized')
+    assert_includes(
+      assert_raises(StandardError) { auth.user('abc') }.message,
+      'HTTP error #401 with token "abc": Unauthorized'
+    )
   end
 
   def test_broken_json
